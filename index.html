@@ -382,7 +382,12 @@ el("zoom").textContent=["Voir plus loin","Voir encore plus loin","Revenir autour
 el("zoom").onclick=()=>{zl=(zl+1)%3;el("pick").textContent="Touche un point.";radar(all)};
 }
 function pick(f){const p=el("pick"),inb=state.log.some(z=>z.firm===f[0]);
-p.textContent=f[1]+" · "+f[2]+" · "+far(km(state.home,f[3]));
+p.replaceChildren();const t=document.createElement("strong");t.textContent=f[1];p.append(t);
+const ad=document.createElement("div");ad.textContent=(f[5]||f[3])+" · "+far(km(state.home,f[3]));p.append(ad);
+if(f[2]){const m=document.createElement("div");m.className="note";m.textContent=f[2].split("|").join(", ");p.append(m)}
+const lk=document.createElement("div");lk.className="row";lk.style.justifyContent="center";lk.style.marginTop="8px";
+const A=(txt,url)=>{const a=document.createElement("a");a.className="btn";a.target="_blank";a.rel="noopener";a.href=url;a.textContent=txt;return a};
+lk.append(A("Y aller","https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(f[1]+" "+(f[5]||f[3]))+"&travelmode=transit"),A("Qui c'est ?","https://annuaire-entreprises.data.gouv.fr/entreprise/"+f[0]));p.append(lk);
 const w=document.createElement("div");w.className="row";w.style.justifyContent="center";
 if(inb){w.innerHTML="<button disabled>Dans mon carnet ✓</button>"}else w.append(...[["J'y suis allé","Visite"],["J'ai appelé","Téléphone"],["J'ai écrit","Mail"]].map(([t,m])=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{addEntry(f[1],f[0],m);toast();pick(f)};return b}));
 p.append(w)}
